@@ -9,7 +9,7 @@ Menjalankan:
     uvicorn main:app --reload
 """
 
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 app = FastAPI(title="API Matkul - Tugas Praktikum 11")
@@ -54,3 +54,15 @@ def daftar_matkul(sks: int | None = None, limit: int = BATAS_BAWAAN):
     if sks is not None:
         hasil = [m for m in hasil if m["sks"] == sks]
     return hasil[:limit]
+
+
+@app.get("/matkul/{kode}")
+def detail_matkul(kode: str):
+    """Ambil satu matkul berdasarkan kode.
+
+    Kalau kodenya tidak ada di data, balas 404.
+    """
+    for m in matkul_db:
+        if m["kode"] == kode:
+            return m
+    raise HTTPException(status_code=404, detail=f"Matkul dengan kode {kode} tidak ditemukan")
