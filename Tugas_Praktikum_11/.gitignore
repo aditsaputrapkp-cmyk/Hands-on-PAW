@@ -1,0 +1,23 @@
+# Dependencies
+.venv/
+__pycache__/
+*.py[cod]
+
+# Data / log
+*.db
+*.log
+
+# Frontend
+node_modules/
+.next/
+out/
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.local
