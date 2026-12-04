@@ -24,12 +24,12 @@ app.add_middleware(
 
 # Data masih disimpan di list Python (belum pakai database).
 matkul_db = [
-    {"kode": "IF101", "nama": "Pengantar Teknologi Informasi", "sks": 2},
-    {"kode": "IF102", "nama": "Algoritma dan Pemrograman", "sks": 4},
-    {"kode": "IF201", "nama": "Struktur Data", "sks": 3},
-    {"kode": "IF202", "nama": "Basis Data", "sks": 3},
-    {"kode": "IF301", "nama": "Pemrograman Web", "sks": 3},
-    {"kode": "IF302", "nama": "Rekayasa Perangkat Lunak", "sks": 3},
+    {"kode": "IF25-12003", "nama": "Algoritma dan Struktur Data", "sks": 4},
+    {"kode": "IF25-21011", "nama": "Dasar Rekayasa Perangkat Lunak", "sks": 3},
+    {"kode": "IF25-21012", "nama": "Basis Data", "sks": 3},
+    {"kode": "IF25-21009", "nama": "Pemrograman Berorientasi Objek", "sks": 3},
+    {"kode": "IF1222", "nama": "Algoritma dan Pemrograman II", "sks": 3},
+    {"kode": "IF25-21013", "nama": "Strategi Algoritma", "sks": 3},
 ]
 
 
@@ -38,6 +38,19 @@ def beranda():
     return {"pesan": "Server FastAPI berjalan"}
 
 
+# A = digit terakhir NIM (NIM berakhiran 8), batas bawaan = 5 + A.
+A = 8
+BATAS_BAWAAN = 5 + A
+
+
 @app.get("/matkul")
-def daftar_matkul():
-    return matkul_db
+def daftar_matkul(sks: int | None = None, limit: int = BATAS_BAWAAN):
+    """Daftar matkul, bisa disaring berdasarkan jumlah SKS.
+
+    - `sks` opsional: kalau diisi, hanya matkul dengan SKS tersebut yang dikembalikan.
+    - `limit` opsional: jumlah maksimal data, bawaannya 5 + A = 13.
+    """
+    hasil = matkul_db
+    if sks is not None:
+        hasil = [m for m in hasil if m["sks"] == sks]
+    return hasil[:limit]
