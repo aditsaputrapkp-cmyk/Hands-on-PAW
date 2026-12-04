@@ -7,10 +7,15 @@ __pycache__/
 *.db
 *.log
 
+# Catatan pribadi (tidak ikut di-commit)
+CATATAN_*.md
+
 # Frontend
 node_modules/
 .next/
 out/
+# layout.js dibuat otomatis oleh Next.js, tidak perlu ikut di-commit
+frontend/app/layout.js
 
 # Editor & OS
 .vscode/
